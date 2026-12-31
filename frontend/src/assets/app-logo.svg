@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="#0A0A0A" stroke="#2A2A2A" stroke-width="2" />
+  <!-- Outer hexagonal synth lattice -->
+  <polygon
+    points="60,22 93,41 93,79 60,98 27,79 27,41"
+    stroke="#4ADE80"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+    opacity="0.35"
+  />
+  <!-- Stylized geometric 'S' circuit path -->
+  <path
+    d="M78 39H50L39 50V57L50 63H70L81 69V76L70 85H42"
+    stroke="#4ADE80"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Minimalist synthesis nodes -->
+  <circle cx="78" cy="39" r="5" fill="#4ADE80" />
+  <circle cx="42" cy="85" r="5" fill="#4ADE80" />
+  <circle cx="60" cy="60" r="3.5" fill="#22C55E" />
+</svg>

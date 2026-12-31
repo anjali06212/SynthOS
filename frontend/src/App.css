@@ -1,0 +1,22 @@
+/* SynthOS application utility overrides */
+:root {
+  --synthos-accent: #16a34a;
+  --synthos-accent-hover: #15803d;
+}
+
+.dark {
+  --synthos-accent: #4ade80;
+  --synthos-accent-hover: #22c55e;
+}
+
+.font-metrics {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.synthos-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--surface);
+}

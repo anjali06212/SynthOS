@@ -1,0 +1,446 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-sans: var(--font-body);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-surface: var(--surface);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-hover: var(--accent-green-hover);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light Mode — SynthOS */
+:root {
+  --paper: #f5f7f6;
+  --ink: #111827;
+  --amber: #16a34a;
+  --teal: #16a34a;
+  --surface: #ffffff;
+  --sand: #e8f5ee;
+  --accent-green: #16a34a;
+  --accent-green-hover: #15803d;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: #16a34a;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e7eb;
+  --secondary-foreground: var(--ink);
+  --muted: #eef1ef;
+  --muted-foreground: #4b5563;
+  --accent: #e8f5ee;
+  --accent-foreground: #111827;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d1d5db;
+  --input: #d1d5db;
+  --ring: #16a34a;
+  --chart-1: #16a34a;
+  --chart-2: #4ade80;
+  --chart-3: #111827;
+  --chart-4: #6b7280;
+  --chart-5: #22c55e;
+  --radius: 0.625rem;
+  --sidebar: #f5f7f6;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: #16a34a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f5ee;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: #16a34a;
+}
+
+/* Dark Mode (Default) — SynthOS Black, Gray & Light Green */
+.dark {
+  --paper: #0a0a0a;
+  --ink: #f3f4f6;
+  --amber: #22c55e;
+  --teal: #4ade80;
+  --surface: #141414;
+  --sand: #1f1f1f;
+  --accent-green: #4ade80;
+  --accent-green-hover: #22c55e;
+
+  --background: #0a0a0a;
+  --foreground: #f3f4f6;
+  --card: #141414;
+  --card-foreground: #f3f4f6;
+  --popover: #1f1f1f;
+  --popover-foreground: #f3f4f6;
+  --primary: #4ade80;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #f3f4f6;
+  --muted: #1f1f1f;
+  --muted-foreground: #9ca3af;
+  --accent: #1a2e22;
+  --accent-foreground: #4ade80;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #4ade80;
+  --chart-1: #4ade80;
+  --chart-2: #22c55e;
+  --chart-3: #9ca3af;
+  --chart-4: #16a34a;
+  --chart-5: #86efac;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: #4ade80;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #4ade80;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #4ade80;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", sans-serif;
+  }
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: "JetBrains Mono", monospace;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, -18px) scale(1.06);
+  }
+}
+.animate-blob {
+  animation: blob-drift 11s ease-in-out infinite;
+}
+
+@keyframes bot-float-motion {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.bot-float {
+  animation: bot-float-motion 3.2s ease-in-out infinite;
+}
+
+@keyframes bot-blink-motion {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+.bot-blink {
+  animation: bot-blink-motion 4.5s ease-in-out infinite;
+}
+
+@keyframes bot-spark-pulse-motion {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15) rotate(8deg);
+    opacity: 0.85;
+  }
+}
+.bot-spark-pulse {
+  animation: bot-spark-pulse-motion 2.4s ease-in-out infinite;
+}
+
+@keyframes bot-orbit-fast-motion {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bot-orbit-fast {
+  animation: bot-orbit-fast-motion 6s linear infinite;
+}
+
+@keyframes bot-orbit-slow-motion {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.bot-orbit-slow {
+  animation: bot-orbit-slow-motion 10s linear infinite;
+}
+
+@keyframes bot-orbit-ring-motion {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bot-orbit-ring {
+  animation: bot-orbit-ring-motion 24s linear infinite;
+}
+
+@keyframes pipeline-doc-bob-motion {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.pipeline-doc1 {
+  animation: pipeline-doc-bob-motion 3.4s ease-in-out infinite;
+}
+.pipeline-doc2 {
+  animation: pipeline-doc-bob-motion 3.8s ease-in-out infinite 0.3s;
+}
+.pipeline-doc3 {
+  animation: pipeline-doc-bob-motion 3.1s ease-in-out infinite 0.6s;
+}
+
+@keyframes pipeline-node-pulse-motion {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+.pipeline-node-retrieve {
+  animation: pipeline-node-pulse-motion 3.6s ease-in-out infinite;
+  transform-origin: 230px 205px;
+}
+.pipeline-node-rerank {
+  animation: pipeline-node-pulse-motion 3.6s ease-in-out infinite 0.6s;
+  transform-origin: 360px 205px;
+}
+.pipeline-node-validate {
+  animation: pipeline-node-pulse-motion 3.6s ease-in-out infinite 1.2s;
+  transform-origin: 360px 300px;
+}
+
+@keyframes pipeline-router-pulse-motion {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+.pipeline-router {
+  animation: pipeline-router-pulse-motion 2.8s ease-in-out infinite;
+  transform-origin: 460px 130px;
+}
+
+@keyframes pipeline-dash-flow-motion {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.pipeline-flow-main {
+  stroke-dasharray: 6 6;
+  animation: pipeline-dash-flow-motion 1.3s linear infinite;
+}
+.pipeline-leader-flow {
+  stroke-dasharray: 3 5;
+  animation: pipeline-dash-flow-motion 1.6s linear infinite;
+}
+
+@keyframes pipeline-dash-flow-slow-motion {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.pipeline-flow-retry {
+  stroke-dasharray: 4 6;
+  animation: pipeline-dash-flow-slow-motion 1.8s linear infinite reverse;
+}
+
+.pipeline-flow-skip {
+  stroke-dasharray: 2 6;
+}
+
+@keyframes pipeline-travel-main-motion {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.pipeline-packet-main {
+  offset-path: path("M150,205 Q190,190 230,205 L347,205 L360,218 L360,287 Q345,340 305,392");
+  animation: pipeline-travel-main-motion 4.2s linear infinite;
+}
+
+@keyframes pipeline-travel-retry-motion {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.pipeline-packet-retry {
+  offset-path: path("M347,300 Q260,320 220,260 Q210,240 220,220");
+  animation: pipeline-travel-retry-motion 2.6s linear infinite;
+}
+
+@keyframes pipeline-badge-fade-motion {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pipeline-badge {
+  animation: pipeline-badge-fade-motion 3.4s ease-in-out infinite;
+}
+
+@keyframes pipeline-bubble-motion {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pipeline-bubble {
+  animation: pipeline-bubble-motion 3.6s ease-in-out infinite;
+}
+
+@keyframes admin-glow-pulse-motion {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px var(--color-teal)) drop-shadow(0 0 1px var(--color-teal));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px var(--color-teal)) drop-shadow(0 0 3px var(--color-teal));
+  }
+}
+.admin-glow {
+  filter: drop-shadow(0 0 5px var(--color-teal)) drop-shadow(0 0 2px var(--color-teal));
+  animation: admin-glow-pulse-motion 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob,
+  .bot-float,
+  .bot-blink,
+  .bot-spark-pulse,
+  .bot-orbit-fast,
+  .bot-orbit-slow,
+  .bot-orbit-ring,
+  .pipeline-doc1,
+  .pipeline-doc2,
+  .pipeline-doc3,
+  .pipeline-node-retrieve,
+  .pipeline-node-rerank,
+  .pipeline-node-validate,
+  .pipeline-router,
+  .pipeline-flow-main,
+  .pipeline-leader-flow,
+  .pipeline-flow-retry,
+  .pipeline-packet-main,
+  .pipeline-packet-retry,
+  .pipeline-badge,
+  .pipeline-bubble,
+  .admin-glow {
+    animation: none;
+  }
+}

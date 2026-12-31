@@ -1,0 +1,10 @@
+.env
+.venv
+
+
+rerankers/*
+playground/*
+vector_database/*
+
+**/__pycache__
+.pytest_cache

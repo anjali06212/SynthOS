@@ -1,0 +1,36 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Builds
+dist/
+dist-ssr/
+*.local
+
+# Local ML & data stores
+rerankers/
+vector_database/
+sql_database/
+uploaded_files/
+*.db
+*.sqlite
+*.sqlite3
+backend/evals/latest_report.json
+
+# OS / Editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

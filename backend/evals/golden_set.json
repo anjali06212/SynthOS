@@ -1,0 +1,321 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "single_chunk",
+    "query": "What is SynthOS's primary hybrid retrieval strategy?",
+    "contexts": [
+      "SynthOS combines dense vector retrieval in ChromaDB with sparse BM25 keyword search, followed by cross-encoder reranking using BAAI/bge-reranker-base to surface the top 5 most relevant chunks."
+    ],
+    "expected_facts": ["ChromaDB", "BM25", "bge-reranker-base"],
+    "expected_answer": "SynthOS combines dense ChromaDB vector search and sparse BM25 keyword retrieval, then reranks candidates with BAAI/bge-reranker-base [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-02",
+    "category": "single_chunk",
+    "query": "What is the default daily token quota per user?",
+    "contexts": [
+      "Each user account starts with a daily_token_limit of 80,000 tokens, which resets at UTC midnight and can be adjusted per user from the Admin User Management tab."
+    ],
+    "expected_facts": ["80,000", "UTC midnight"],
+    "expected_answer": "Each user has a default daily token quota of 80,000 tokens that resets at UTC midnight [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-03",
+    "category": "single_chunk",
+    "query": "Which file extensions are accepted for tabular Text-to-SQL ingestion?",
+    "contexts": [
+      "Collection uploads accept PDF (.pdf), plain text (.txt), CSV (.csv), and Excel (.xlsx) files. Tabular CSV and XLSX files are parsed with pandas into SQLite for read-only SQL queries."
+    ],
+    "expected_facts": [".csv", ".xlsx", "SQLite"],
+    "expected_answer": "SynthOS accepts .csv and .xlsx files for Text-to-SQL ingestion into SQLite [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-04",
+    "category": "single_chunk",
+    "query": "What is the maximum number of rows returned by sql_node?",
+    "contexts": [
+      "All generated SQL queries are validated as single read-only SELECT statements and capped at MAX_SQL_ROWS = 100 rows before execution in SQLite read-only URI mode."
+    ],
+    "expected_facts": ["100", "SELECT", "read-only"],
+    "expected_answer": "All generated SQL queries are validated as single read-only SELECT statements capped at MAX_SQL_ROWS = 100 rows before execution in SQLite read-only URI mode [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-05",
+    "category": "single_chunk",
+    "query": "What chunk size and overlap does SynthOS use by default?",
+    "contexts": [
+      "Text processing defaults to chunk_size = 1000 characters and chunk_overlap = 150 characters prior to embedding generation."
+    ],
+    "expected_facts": ["1000", "150"],
+    "expected_answer": "SynthOS uses a default chunk size of 1000 characters with a 150-character overlap [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-06",
+    "category": "single_chunk",
+    "query": "How many retrieval attempts are allowed before generation proceeds?",
+    "contexts": [
+      "In backend/graph/graph.py, MAX_RETRIEVAL_ATTEMPTS is set to 3. If validation does not pass after 3 attempts, the graph routes to generate_node."
+    ],
+    "expected_facts": ["3", "generate_node"],
+    "expected_answer": "The RAG graph allows up to 3 retrieval attempts before proceeding to generate_node [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-07",
+    "category": "single_chunk",
+    "query": "Which default Gemini model is configured in env.py?",
+    "contexts": [
+      "When GEMINI_MODEL is not explicitly set, backend/config/env.py defaults to gemini-2.5-flash."
+    ],
+    "expected_facts": ["gemini-2.5-flash"],
+    "expected_answer": "The default Gemini model configured in env.py is gemini-2.5-flash [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-08",
+    "category": "single_chunk",
+    "query": "Which fonts are used for SynthOS headings, body, and code?",
+    "contexts": [
+      "SynthOS typography uses Space Grotesk for headings, Inter for body copy, and JetBrains Mono for code blocks, SQL snippets, and metrics."
+    ],
+    "expected_facts": ["Space Grotesk", "Inter", "JetBrains Mono"],
+    "expected_answer": "SynthOS uses Space Grotesk for headings, Inter for body text, and JetBrains Mono for code and metrics [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-09",
+    "category": "single_chunk",
+    "query": "What is the primary accent color in SynthOS dark mode?",
+    "contexts": [
+      "Dark mode is the default theme in SynthOS using matte black (#0A0A0A) backgrounds, charcoal surfaces (#141414 and #1F1F1F), and crisp light green (#4ADE80) as the primary accent."
+    ],
+    "expected_facts": ["#4ADE80", "#0A0A0A"],
+    "expected_answer": "SynthOS dark mode uses #4ADE80 (light green) as the primary accent on a #0A0A0A matte black background [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-10",
+    "category": "single_chunk",
+    "query": "How many retrieval candidates are fetched in the initial pool?",
+    "contexts": [
+      "Settings.retrieval_pool_size defaults to 50 candidate chunks, which the cross-encoder reranker narrows down to rerank_top_k = 5."
+    ],
+    "expected_facts": ["50", "5"],
+    "expected_answer": "SynthOS retrieves an initial pool of 50 candidates and reranks them to the top 5 [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-11",
+    "category": "single_chunk",
+    "query": "Which license governs SynthOS?",
+    "contexts": [
+      "SynthOS retains the Apache License 2.0 root LICENSE file and preserves the original Copyright 2026 Mohammed Aziz Hammemi attribution notice."
+    ],
+    "expected_facts": ["Apache License 2.0", "Mohammed Aziz Hammemi"],
+    "expected_answer": "SynthOS is licensed under Apache License 2.0 with original copyright attribution to Mohammed Aziz Hammemi [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-12",
+    "category": "single_chunk",
+    "query": "What is the security contact email for SynthOS?",
+    "contexts": [
+      "Per SECURITY.md, security vulnerabilities in SynthOS should be reported privately to anjalids989@gmail.com."
+    ],
+    "expected_facts": ["anjalids989@gmail.com"],
+    "expected_answer": "Security vulnerabilities should be reported to anjalids989@gmail.com [1].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-13",
+    "category": "multi_hop",
+    "query": "How does a numerical question about an uploaded CSV move through the LangGraph pipeline?",
+    "contexts": [
+      "CSV and XLSX uploads are ingested by routes/collections/ingest.py into SQLite via sql_store.ingest_tabular_file.",
+      "router_node inspects the project's available SQL tables and routes aggregation or numerical questions to sql_node.",
+      "sql_node validates a single SELECT query with a 100-row cap, executes it read-only, and passes a formatted Markdown table to generate_node."
+    ],
+    "expected_facts": ["ingest.py", "SQLite", "router_node", "sql_node", "100"],
+    "expected_answer": "The CSV is stored in SQLite via ingest.py [1]. router_node detects the tabular schema and routes the question to sql_node [2], which runs a read-only SELECT capped at 100 rows and passes the result table to generate_node [3].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-14",
+    "category": "multi_hop",
+    "query": "How are Q4 sales growth numbers verified before being displayed to the user?",
+    "contexts": [
+      "Q4 revenue grew 24% year-over-year to $4.8M according to the annual financial PDF.",
+      "validation_node.verify_claims_and_citations extracts numerical claims and [n] citations from the answer and verifies them against the retrieved chunks before returning."
+    ],
+    "expected_facts": ["24%", "$4.8M", "verify_claims_and_citations"],
+    "expected_answer": "The answer citing 24% growth and $4.8M [1] is checked by verify_claims_and_citations in validation_node, which matches extracted numbers and [n] citations against retrieved chunks [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-15",
+    "category": "multi_hop",
+    "query": "Which four stages make up the SynthOS User Activation Funnel and where are they shown?",
+    "contexts": [
+      "The /admin/usage/observability endpoint computes a 4-stage User Activation Funnel: Signup, Collection Upload, First Query, and Note Created.",
+      "UsageTab.tsx inside frontend/src/features/admin/pages/ renders the funnel alongside P95 latency and negative feedback rate."
+    ],
+    "expected_facts": ["Signup", "Collection Upload", "First Query", "Note Created", "UsageTab.tsx"],
+    "expected_answer": "The funnel tracks Signup, Collection Upload, First Query, and Note Created [1], displayed in UsageTab.tsx in the Admin Dashboard [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-16",
+    "category": "multi_hop",
+    "query": "What happens when a user clicks thumbs-down on an assistant response?",
+    "contexts": [
+      "ChatMessageBubble.tsx exposes thumbs-up and thumbs-down controls that POST rating (1 or -1) to /chats/{chat_id}/messages/{message_id}/feedback.",
+      "Feedback rows are stored in the message_feedback table in Supabase and aggregated into negative_feedback_rate on the Admin Usage tab."
+    ],
+    "expected_facts": ["message_feedback", "negative_feedback_rate", "ChatMessageBubble.tsx"],
+    "expected_answer": "ChatMessageBubble.tsx sends rating -1 to the feedback endpoint [1], which persists it in Supabase's message_feedback table for aggregation into negative_feedback_rate [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-17",
+    "category": "multi_hop",
+    "query": "Can SynthOS run without Mistral, Tavily, Exa, or Jina API keys?",
+    "contexts": [
+      "With FORCE_MISTRAL=false, config/models.py calls Gemini directly using GEMINI_API_KEY and only attempts Mistral as a fallback on error.",
+      "The automated evaluation suite in backend/evals/run_evals.py runs deterministically offline with no external API keys required, and optional web search keys are only needed when invoking web search routes."
+    ],
+    "expected_facts": ["FORCE_MISTRAL=false", "GEMINI_API_KEY", "offline"],
+    "expected_answer": "Yes. Setting FORCE_MISTRAL=false lets SynthOS run using GEMINI_API_KEY alone [1], and the eval suite can run deterministically offline without optional web-search keys [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-18",
+    "category": "multi_hop",
+    "query": "How do verified PDF citations open from the chat interface?",
+    "contexts": [
+      "generate_node attaches collection_id, item_id, content, and verified flags to each cited source object.",
+      "ChatMessageBubble.tsx highlights verified citations in light green and clicking a file citation opens ItemContentModal / PdfPreview with the matched chunk highlighted."
+    ],
+    "expected_facts": ["collection_id", "item_id", "verified", "PdfPreview"],
+    "expected_answer": "generate_node includes collection_id, item_id, and verified status on each source [1], enabling ChatMessageBubble.tsx to highlight verified citations and open them in PdfPreview [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-19",
+    "category": "multi_hop",
+    "query": "How does SQL injection prevention work in sql_store.py?",
+    "contexts": [
+      "validate_readonly_sql rejects multi-statement semicolons, SQL comments (-- or /*), and forbidden DDL/DML keywords including DROP, DELETE, INSERT, UPDATE, ALTER, and PRAGMA.",
+      "execute_readonly_sql opens SQLite using the read-only URI flag (?mode=ro) and checks that referenced tables belong to the current project."
+    ],
+    "expected_facts": ["DROP", "DELETE", "mode=ro", "project"],
+    "expected_answer": "validate_readonly_sql rejects multi-statement semicolons, SQL comments (-- or /*), and forbidden DDL/DML keywords including DROP, DELETE, INSERT, UPDATE, ALTER, and PRAGMA [1]. execute_readonly_sql opens SQLite with the read-only URI flag (?mode=ro) and checks that tables belong to the current project [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-20",
+    "category": "multi_hop",
+    "query": "Where are the product requirements and Jira backlog tracked in SynthOS?",
+    "contexts": [
+      "Product docs live under docs/product/ including PRD.md and EVAL_FRAMEWORK.md.",
+      "PMO artifacts live under docs/pmo/ including ROADMAP.md, RAID_LOG.md, and jira_backlog.csv mapping SYN-* issue keys to Epics and Stories."
+    ],
+    "expected_facts": ["PRD.md", "EVAL_FRAMEWORK.md", "ROADMAP.md", "jira_backlog.csv"],
+    "expected_answer": "Product requirements and eval criteria are in docs/product/ (PRD.md, EVAL_FRAMEWORK.md) [1], while delivery planning and the Jira CSV export live in docs/pmo/ (ROADMAP.md, RAID_LOG.md, jira_backlog.csv) [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-21",
+    "category": "multi_hop",
+    "query": "How are Tavily search credits weighted compared to Exa?",
+    "contexts": [
+      "services/usage_tracker.py records search usage credits per user for admin observability.",
+      "Tavily advanced search_depth costs 2 credits per call, while Tavily basic/fast/ultra-fast and all Exa calls are weighted as 1 credit."
+    ],
+    "expected_facts": ["2 credits", "1 credit", "advanced"],
+    "expected_answer": "Tavily advanced searches are weighted as 2 credits per call, whereas all other Tavily depths and Exa calls count as 1 credit [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-22",
+    "category": "multi_hop",
+    "query": "What happens if an uploaded file fails to parse during background ingestion?",
+    "contexts": [
+      "upload_items inserts collection_items rows with status='processing' and schedules _process_upload_item as a FastAPI background task.",
+      "If extraction or embedding raises an exception, the item status is updated to 'error' with the exception text stored in error_message."
+    ],
+    "expected_facts": ["processing", "error", "error_message"],
+    "expected_answer": "upload_items inserts collection_items rows with status='processing' during background ingestion [1]. If extraction or embedding raises an exception, status is updated to 'error' with the exception text stored in error_message [2].",
+    "answerable": true
+  },
+  {
+    "id": "EVAL-23",
+    "category": "unanswerable",
+    "query": "What was SynthOS's Series B fundraising valuation in 2025?",
+    "contexts": [
+      "SynthOS is an open-source research workspace derived from OmniResearch under the Apache-2.0 license."
+    ],
+    "expected_facts": [],
+    "expected_answer": "The provided context does not contain information about any Series B fundraising or valuation.",
+    "answerable": false
+  },
+  {
+    "id": "EVAL-24",
+    "category": "unanswerable",
+    "query": "Who is the Chief Financial Officer of SynthOS?",
+    "contexts": [
+      "SynthOS supports FastAPI, Supabase, ChromaDB, BM25 hybrid retrieval, and React/TypeScript frontend workflows."
+    ],
+    "expected_facts": [],
+    "expected_answer": "I cannot determine who the CFO is because that information is not present in the retrieved sources.",
+    "answerable": false
+  },
+  {
+    "id": "EVAL-25",
+    "category": "unanswerable",
+    "query": "What is the office street address in Zurich?",
+    "contexts": [
+      "Local development runs the backend on uvicorn main:app --reload and frontend on npm run dev."
+    ],
+    "expected_facts": [],
+    "expected_answer": "There is no information in the provided context about an office address in Zurich.",
+    "answerable": false
+  },
+  {
+    "id": "EVAL-26",
+    "category": "unanswerable",
+    "query": "Which Kubernetes cluster region hosts the production GPU nodes?",
+    "contexts": [
+      "PyTorch can be installed with CPU-only wheels in CI or CUDA wheels for GPU dev machines."
+    ],
+    "expected_facts": [],
+    "expected_answer": "The context does not specify a Kubernetes cluster region or production GPU host.",
+    "answerable": false
+  },
+  {
+    "id": "EVAL-27",
+    "category": "unanswerable",
+    "query": "What is the annual SLA uptime penalty fee for enterprise contracts?",
+    "contexts": [
+      "Each user has a configurable daily_token_limit in the Admin User Management view."
+    ],
+    "expected_facts": [],
+    "expected_answer": "The retrieved documents do not contain information about enterprise SLA uptime penalties.",
+    "answerable": false
+  },
+  {
+    "id": "EVAL-28",
+    "category": "unanswerable",
+    "query": "How many employees worked at SynthOS in Q1 2024?",
+    "contexts": [
+      "ThemeContext defaults to dark mode with localStorage key synthos-theme."
+    ],
+    "expected_facts": [],
+    "expected_answer": "I don't have enough information in the provided context to answer how many employees worked in Q1 2024.",
+    "answerable": false
+  }
+]
