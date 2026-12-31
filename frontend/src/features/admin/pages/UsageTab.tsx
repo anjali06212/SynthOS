@@ -91,9 +91,7 @@ function UsageTab() {
                       Stage {idx + 1}
                     </p>
                     <p className="mt-1 text-sm font-medium text-ink">{stage.stage}</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-teal">
-                      {stage.count}
-                    </p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-teal">{stage.count}</p>
                     <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                       <div
                         className="h-full rounded-full bg-teal transition-all"

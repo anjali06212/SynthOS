@@ -24,13 +24,18 @@ function AuthLayout({
             backgroundSize: "24px 24px",
           }}
         />
-        <Link to="/" className="relative font-display font-semibold text-xl tracking-tight" style={{ color: "#F3F4F6" }}>
+        <Link
+          to="/"
+          className="relative font-display font-semibold text-xl tracking-tight"
+          style={{ color: "#F3F4F6" }}
+        >
           Synth<span style={{ color: "#4ADE80" }}>OS</span>
         </Link>
 
         <div className="relative">
           <h2 className="font-display text-3xl leading-[1.2] max-w-sm" style={{ color: "#F3F4F6" }}>
-            Every answer, <span style={{ color: "#4ADE80" }}>verified &amp; traced</span> to its source.
+            Every answer, <span style={{ color: "#4ADE80" }}>verified &amp; traced</span> to its
+            source.
           </h2>
           <div className="mt-8 flex justify-center">
             <AssistantBot scheme="onDark" className="w-64 h-64" />
