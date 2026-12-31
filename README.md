@@ -5,7 +5,6 @@
 
 SynthOS combines hybrid document RAG, read-only Text-to-SQL over CSV/Excel files, a "Blind Spot" radar that tells you what a document is missing, deterministic claim and citation verification, an automated evaluation suite, and an admin observability dashboard.
  
-> SynthOS is derived from and extends [OmniResearch](#license--attribution) (Apache-2.0). See [License & Attribution](#license--attribution).
  
 ---
  
