@@ -1,7 +1,8 @@
 # SynthOS
  
 **A standalone AI research and analytics workspace: ask questions about your documents and datasets, and get answers with verified citations.**
- 
+<img width="1608" height="797" alt="image" src="https://github.com/user-attachments/assets/7e1f0bde-d68e-41a7-8c04-26c981d7e482" />
+
 SynthOS combines hybrid document RAG, read-only Text-to-SQL over CSV/Excel files, a "Blind Spot" radar that tells you what a document is missing, deterministic claim and citation verification, an automated evaluation suite, and an admin observability dashboard.
  
 > SynthOS is derived from and extends [OmniResearch](#license--attribution) (Apache-2.0). See [License & Attribution](#license--attribution).
